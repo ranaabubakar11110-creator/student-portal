@@ -1,0 +1,23 @@
+# Environment and local settings
+.env
+*.local.php
+
+# User uploads (keep folder protection file)
+uploads/*
+!uploads/.htaccess
+
+# Logs and temp
+*.log
+*.tmp
+*.cache
+
+# Dependencies (none required, but never commit these)
+node_modules/
+vendor/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
