@@ -1,0 +1,28 @@
+# Student Portal - Apache hardening (XAMPP / WAMP / shared hosting)
+DirectoryIndex index.php
+
+<FilesMatch "\.(sql|md|log|ini|inc)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Never expose dotfiles such as .env / .env.example / .gitignore
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Never expose configuration and internal include files directly
+<IfModule mod_alias.c>
+    RedirectMatch 403 ^/?(.*/)?(config|includes|database)/.*$
+</IfModule>
